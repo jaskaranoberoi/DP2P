@@ -301,6 +301,8 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
 
                 remaining_seeds = remaining_seeds - Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones-1];
 
+                System.out.println("Max Index: " + Max_Index);
+
                 // System.out.println("");
                 // System.out.println("Number of Ones= " + Count_Number_Of_Ones);
 
