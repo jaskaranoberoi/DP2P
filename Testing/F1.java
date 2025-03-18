@@ -15,7 +15,7 @@ class F1
             System.out.print("Enter number of peers/seed: ");
             int numberofpeers_seed = Obj1.nextInt();
             System.out.print("Enter percentage completed: ");
-            float percentage_completed = Obj1.nextInt();
+            float percentage_completed = Obj1.nextFloat();
 
             float Temp = numberofpeers_seed * speed_peer_peer;
             float Val = percentage_completed/100 * size;

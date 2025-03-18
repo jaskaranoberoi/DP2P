@@ -234,6 +234,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest
                 {
                     Temp_Process_Completion[i] += Temp_Process_Completed_1;
                 }
+                if(Time_Taken<0.0 || Max_Process_Completion < 0)
+                {
+                    return -1;
+                }
             }
             else
             {
@@ -317,15 +321,21 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest
                 }
                 System.out.println("");
                 int Eq_Peers_For_Time_Taken = numberofseeds/Count_Number_Of_Ones;
+                float Time_Taken = 0;
                 for(int i=0;i<Count_Number_Of_Ones;i++)
                 {
                     int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
                     System.out.println("Temp: " + temp);
-                    CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                    Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
                     //System.out.println("");
                     float Percent_Temp = CalculatingUndistributedTime(Temp_Process_Completion, numberofpeers, numberofseeds, max_size, max_speed_seeds, max_seeds_per_peer, Count_Number_Of_Ones, Temp_Process_Completed_1, temp);
                     System.out.println("Percent Temp: " + Percent_Temp);
                     Temp_Process_Completion[i] += Percent_Temp;
+                }
+
+                if(Time_Taken<0.0 || Max_Process_Completion < 0)
+                {
+                    return -1;
                 }
             }
 
@@ -485,6 +495,11 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest
             }
             System.out.println();
             System.out.println("-------------------------------------------------");
+
+            if(Time_Taken<0 || Process_Complete_Percentage < 0)
+            {
+                return -1;
+            }
         }
 
         float Avg_Time = 0;

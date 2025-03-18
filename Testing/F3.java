@@ -13,13 +13,21 @@ class F3
         }
         int count = 0;
         int X = 1;
+        float sum1 = 0;
         while(X!=0)
         {
             System.out.print("Enter Average values: ");
             average[count] = Obj1.nextFloat();
             count++;
-            System.out.print("Enter 0 to exit: ");
-            X = Obj1.nextInt();
+            
+            sum1 = 0;
+            for(int i=0;i<100;i++)
+            {
+                sum1 = sum1 + average[i];
+            }
+
+            sum1 = sum1/numberofseeds;
+            System.out.println("Average: "+sum1);
         }
         float sum = 0;
         for(int i=0;i<count;i++)

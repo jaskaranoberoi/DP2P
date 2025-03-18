@@ -82,7 +82,8 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
 
     float CalculatingUndistributedTime(float[] Process_Completion, int numberofpeers, int numberofseeds, int max_size,
             int max_speed_seeds, int max_seeds_per_peer, int Count_Number_Of_Ones, float Percentage_Completed,
-            int seeds_assigned) {
+            int seeds_assigned) 
+    {
         float Undistributed_Percentage = 0;
         int Equal_Distribution = numberofseeds / Count_Number_Of_Ones;
         float Time_Taken = Percentage_Completed * max_size / (max_speed_seeds * Equal_Distribution * 100);
@@ -99,10 +100,13 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
         return Undistributed_Percentage;
     }
 
-    int Number_Of_Incompleted_Peers(float[] Process_Completion, int numberofpeers) {
+    int Number_Of_Incompleted_Peers(float[] Process_Completion, int numberofpeers) 
+    {
         int count = 0;
-        for (int i = 0; i < numberofpeers; i++) {
-            if (Process_Completion[i] != 100) {
+        for (int i = 0; i < numberofpeers; i++) 
+        {
+            if (Process_Completion[i] != 100) 
+            {
                 count++;
             }
         }
@@ -112,22 +116,26 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
     float Avg_Time(float[] Process_Completion, int numberofpeers, int numberofseeds, int max_size, int max_speed_peers,
             int max_speed_seeds, int max_seeds_per_peer, float[] Temp_arr) {
         float[] Total_Time_Taken = new float[numberofpeers];
-        for (int i = 0; i < numberofpeers; i++) {
+        for (int i = 0; i < numberofpeers; i++) 
+        {
             Total_Time_Taken[i] = 0;
         }
 
         float[] Temp_Process_Completion = new float[numberofpeers];
-        for (int i = 0; i < numberofpeers; i++) {
+        for (int i = 0; i < numberofpeers; i++) 
+        {
             Temp_Process_Completion[i] = 0;
         }
 
         int[] Number_Of_Peers_Peer_Seed_at_Each_Step = new int[numberofpeers];
-        for (int i = 0; i < numberofpeers; i++) {
+        for (int i = 0; i < numberofpeers; i++) 
+        {
             Number_Of_Peers_Peer_Seed_at_Each_Step[i] = 0;
         }
 
         int[] Process_Entered = new int[numberofpeers];
-        for (int i = 0; i < numberofpeers; i++) {
+        for (int i = 0; i < numberofpeers; i++) 
+        {
             Process_Entered[i] = 0;
         }
 
@@ -137,7 +145,8 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
             System.out.print(Process_Completion[i] + " ");
         }
         int Count = 0;
-        while (Check_If_All_Peers_Entered(Process_Entered, numberofpeers)) {
+        while (Check_If_All_Peers_Entered(Process_Entered, numberofpeers)) 
+        {
             System.out.println("Count: " + Count);
             System.out.println(Process_Completion[Count]);
             int Index = Find_Max_Process_Completion(Process_Completion, numberofpeers, Count);
@@ -195,6 +204,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                 }
                 for (int i = 0; i < Index; i++) {
                     Temp_Process_Completion[i] += Temp_Process_Completed_1;
+                }
+                if(Time_Taken<0.0 || Max_Process_Completion < 0)
+                {
+                    return -1;
                 }
             } else {
 
@@ -291,10 +304,11 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                 }
                 System.out.println("");
                 int Eq_Peers_For_Time_Taken = numberofseeds / Count_Number_Of_Ones;
+                float Time_Taken = 0;
                 for (int i = 0; i < Count_Number_Of_Ones; i++) {
                     int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
                     System.out.println("Temp: " + temp);
-                    CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds,
+                    Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds,
                             Temp_Process_Completed_1, i);
                     // System.out.println("");
                     float Percent_Temp = CalculatingUndistributedTime(Temp_Process_Completion, numberofpeers,
@@ -302,6 +316,11 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                             Temp_Process_Completed_1, temp);
                     System.out.println("Percent Temp: " + Percent_Temp);
                     Temp_Process_Completion[i] += Percent_Temp;
+                }
+
+                if(Time_Taken<0.0 || Max_Process_Completion < 0)
+                {
+                    return -1;
                 }
             }
 
@@ -466,6 +485,12 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
             }
             System.out.println();
             System.out.println("-------------------------------------------------");
+
+
+            if(Time_Taken<0 || Process_Complete_Percentage < 0)
+            {
+                return -1;
+            }
         }
 
         float Avg_Time = 0;

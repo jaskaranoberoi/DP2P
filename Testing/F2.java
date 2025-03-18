@@ -21,6 +21,7 @@ class F2
             float Temp2 = Temp * TIme_taken;
             float Val = Temp2/size * 100;
             System.out.println(Val);
+            System.out.println("Percentage left: " + (100 - Val));
         }
     }
 }
