@@ -47,7 +47,7 @@ public class P2P_Networking {
         float[] Process_Completion = new float[numberofpeers];
         float[] temp_arr = new float[numberofpeers];
 
-        String fileName = "Test1.csv";
+        String fileName = "Test2.csv";
 
         float[][] existingData = new float[200000][numberofpeers];
 
@@ -87,9 +87,10 @@ public class P2P_Networking {
                                 count++;
 
                                 for (float num : Process_Completion) {
+                                    
                                     writer.append(String.valueOf((int) num)).append(",");
                                 }
-                                Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing obj1 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing();
+                                Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing obj1 = new Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing();
                                 float Avg_Time = obj1.Avg_Time(Process_Completion, numberofpeers,
                                         numberofseeds, max_size, max_speed_peers, max_speed_seeds, max_seeds_per_peer,
                                         temp_arr);
