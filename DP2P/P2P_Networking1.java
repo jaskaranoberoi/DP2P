@@ -22,9 +22,9 @@ public class P2P_Networking1
         }
 
         Process_Completion[0] = 95;
-        Process_Completion[1] = 20;
-        Process_Completion[2] = 20;
-        Process_Completion[3] = 20;
+        Process_Completion[1] = 95;
+        Process_Completion[2] = 80;
+        Process_Completion[3] = 80;
         Process_Completion[4] = 0;
         for (int i = 0; i<numberofpeers; i++) {
             System.out.println("Process " + i + " is at " + Process_Completion[i] + "%");
