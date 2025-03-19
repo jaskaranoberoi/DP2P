@@ -297,18 +297,87 @@ class Unequal_Distribution_Max_Peer_To_Highest_Then_Equally_Dividing
                 System.out.println("");
                 int Eq_Peers_For_Time_Taken = numberofseeds/Count_Number_Of_Ones;
 
+                float[] Extra_temp = new float[numberofpeers];
+                float[] Extra_Time = new float[numberofpeers];
+
+                for(int temp_var = 0;temp_var<numberofpeers;temp_var++)
+                {
+                    Extra_temp[temp_var] = 0;
+                    Extra_Time[temp_var] = 0;
+                }
+
+                
+
+                float Extra_temp1 = 0;
+                float Extra_Time1 = 0;
+                int temp_count = 0;
+
                 float Time_Taken = 0;
                 for(int i=0;i<Count_Number_Of_Ones;i++)
                 {
-                    int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                    Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
-                    float Percent_Temp = CalculatingUndistributedTime(Temp_Process_Completion, numberofpeers, numberofseeds, max_size, max_speed_seeds, max_seeds_per_peer, Count_Number_Of_Ones, Temp_Process_Completed_1, temp);
-                    System.out.println("");
-                    System.out.println("Percent_Temp: " + Percent_Temp);
-                    System.out.println("Temp_Process_Completion: " + Temp_Process_Completion[i]);
-                    System.err.println("");
+                    if(Extra_temp1==0 && Extra_Time1==0)
+                    {
+                        int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        float Percent_Temp = CalculatingUndistributedTime(Temp_Process_Completion, numberofpeers, numberofseeds, max_size, max_speed_seeds, max_seeds_per_peer, Count_Number_Of_Ones, Temp_Process_Completed_1, temp);
+                        if (Percent_Temp + Temp_Process_Completion[i] > 100)
+                        {
+                            Extra_temp1 = Percent_Temp + Temp_Process_Completion[i] - 100; 
+                            Percent_Temp = Percent_Temp - Extra_temp1;
+                            Extra_Time1 = Extra_temp1*max_size/(max_speed_seeds*temp*100);
+                            Total_Time_Taken[i] -= Extra_Time1;
+                            temp_count = i;
+                        }
+                        System.out.println("");
+                        System.out.println("Percent_Temp: " + Percent_Temp);
+                        System.out.println("Temp_Process_Completion: " + Temp_Process_Completion[i]);
+                        System.err.println("");
 
-                    Temp_Process_Completion[i] += Percent_Temp;
+                        Temp_Process_Completion[i] += Percent_Temp;
+                    }
+                    else
+                    {
+                        int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = Time_Taken - Extra_Time1;
+                        float Percent_Temp = CalculatingUndistributedTime(Temp_Process_Completion, numberofpeers, numberofseeds, max_size, max_speed_seeds, max_seeds_per_peer, Count_Number_Of_Ones, Temp_Process_Completed_1, temp);
+
+                        if (Percent_Temp + Temp_Process_Completion[i] > 100)
+                        {
+                            Extra_temp1 = Percent_Temp + Temp_Process_Completion[i] - 100; 
+                            Percent_Temp = Percent_Temp - Extra_temp1;
+                            Extra_Time1 = Extra_temp1*max_size/(max_speed_seeds*temp*100);
+                            Total_Time_Taken[i] -= Extra_Time1;
+                        }
+
+                        int y = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
+                        int x = Number_Of_Peers_Peer_Seed_at_Each_Step[temp_count];
+                        x = x/(temp_count-1);
+                        y = y+x;
+
+                        if(i==temp_count+1)
+                        {
+                            y = y + x%(temp_count-1);
+                        }
+
+                        if(y>max_seeds_per_peer)
+                        {
+                            y = max_seeds_per_peer;
+                        }
+
+
+
+                        
+
+                        Temp_Process_Completion[i] += Percent_Temp;
+
+
+
+                        System.out.println("");
+                        System.out.println("Percent_Temp: " + Percent_Temp);
+                        System.out.println("Temp_Process_Completion: " + Temp_Process_Completion[i]);
+                        System.err.println("");
+                    }
                 }
 
                 if(Time_Taken<0.0 || Max_Process_Completion < 0)

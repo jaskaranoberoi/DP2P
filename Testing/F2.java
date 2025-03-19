@@ -15,7 +15,7 @@ class F2
             System.out.print("Enter number of peers/seed: ");
             int numberofpeers_seed = Obj1.nextInt();
             System.out.print("Enter Time Taken: ");
-            float TIme_taken = Obj1.nextInt();
+            float TIme_taken = Obj1.nextFloat();
 
             float Temp = numberofpeers_seed * speed_peer_peer;
             float Temp2 = Temp * TIme_taken;
