@@ -351,7 +351,14 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                     }
                     for(int i=Max_Index+2;i<Count_Number_Of_Ones-1;i++)
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(Count_Number_Of_Ones-2);
+                        if(max_seeds_per_peer>(remaining_seeds/(Count_Number_Of_Ones-2)))
+                        {
+                            Number_Of_Peers_Peer_Seed_at_Each_Step[i] = ((remaining_seeds/(Count_Number_Of_Ones-2)));
+                        }
+                        else
+                        {
+                            Number_Of_Peers_Peer_Seed_at_Each_Step[i] = max_seeds_per_peer;
+                        }
                     }
                 }    
                 System.out.println("Number of seeds for Peer " + " is ");

@@ -90,7 +90,7 @@ public class P2P_Networking {
                                     
                                     writer.append(String.valueOf((int) num)).append(",");
                                 }
-                                Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing obj1 = new Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing();
+                                Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chance_to_give_from_2 obj1 = new Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chance_to_give_from_2();
                                 float Avg_Time = obj1.Avg_Time(Process_Completion, numberofpeers,
                                         numberofseeds, max_size, max_speed_peers, max_speed_seeds, max_seeds_per_peer,
                                         temp_arr);
