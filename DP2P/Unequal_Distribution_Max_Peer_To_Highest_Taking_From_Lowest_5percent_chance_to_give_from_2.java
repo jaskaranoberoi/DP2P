@@ -337,7 +337,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                 int temp_count = 0;
 
                 float Time_Taken = 0;
-                for(int i=0;i<Count_Number_Of_Ones;i++)
+                for(int i=Max_Index;i<Count_Number_Of_Ones;i++)
                 {
                     int Check_Temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
                     float Time_Percent = CalculatingTimeTaken1(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
