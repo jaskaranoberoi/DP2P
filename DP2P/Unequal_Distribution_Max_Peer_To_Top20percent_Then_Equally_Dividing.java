@@ -283,7 +283,7 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                 int remaining_seeds = numberofseeds-max_seeds_per_peer;
                 
                 int findtop20 = (int)(0.2*Count_Number_Of_Ones);
-                if(findtop20<0)
+                if(findtop20<=0)
                 {
                     findtop20 = 1;
                 }
@@ -687,11 +687,21 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
             float Process_Complete_Percentage = Process_Completion[index];
             float Process_Complete_Percentage_Left = 100 - Process_Complete_Percentage;
             // float Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Temp_Number_Of_Seed_Per_Peer, max_size, max_speed_seeds, Process_Complete_Percentage_Left, index);
-            Number_Of_Peers_Peer_Seed_at_Each_Step[index] = max_seeds_per_peer;
-            int remaining_seeds = numberofseeds-max_seeds_per_peer;
+            int remaining_seeds;
+            if(numberofseeds>max_seeds_per_peer)
+            {
+                Number_Of_Peers_Peer_Seed_at_Each_Step[index] = max_seeds_per_peer;
+                remaining_seeds = numberofseeds-max_seeds_per_peer;
+            }
+            else
+            {
+                Number_Of_Peers_Peer_Seed_at_Each_Step[index] = numberofseeds;
+                remaining_seeds = 0;
+            }
+            
 
-            int findtop20 = (int)(0.2*count_incomplete_peers)-1;
-            if(findtop20<0)
+            int findtop20 = (int)(0.2*count_incomplete_peers);
+            if(findtop20<=0)
             {
                 findtop20 = 1;
             }
@@ -720,15 +730,15 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                 {
                     Number_Of_Peers_Peer_Seed_at_Each_Step[index+findtop20] = max_seeds_per_peer;
                 }
-                for(int i=index+2+findtop20;i<numberofpeers;i++)
+                for(int i=index+1+findtop20;i<numberofpeers;i++)
                 {
-                    if(remaining_seeds/(count_incomplete_peers-1)>max_seeds_per_peer)
+                    if(remaining_seeds/(count_incomplete_peers-1)<max_seeds_per_peer)
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = max_seeds_per_peer;
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(count_incomplete_peers-findtop20);
                     }
                     else
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(count_incomplete_peers-1);
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = max_seeds_per_peer;
                     }
                 }
             }
@@ -743,6 +753,12 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                 Percent_Temp = (Percent_Temp/max_size)*100;
                 System.out.println("Percent_Temp: " + Percent_Temp);
                 Process_Completion[i] += Percent_Temp;
+            }
+
+
+            for(int i=0;i<numberofpeers;i++)
+            {
+                System.out.print(Number_Of_Peers_Peer_Seed_at_Each_Step[i] + " ");
             }
             // for(int i=index;i<numberofpeers;i++)
             // {
@@ -764,6 +780,11 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
             for(int i=0;i<numberofpeers;i++)
             {
                 System.out.print(Total_Time_Taken[i] + " ");
+            }
+
+            for(int i=0;i<numberofpeers;i++)
+            {
+                Number_Of_Peers_Peer_Seed_at_Each_Step[i] = 0;
             }
             System.out.println();
             System.out.println("-------------------------------------------------");

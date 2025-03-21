@@ -210,6 +210,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
         int Count =0;
         while(Check_If_All_Peers_Entered(Process_Entered, numberofpeers))
         {
+            SortArray(Temp_Process_Completion, numberofpeers);
             System.out.println("Count: " + Count);
             System.out.println(Process_Completion[Count]);
             int Index = Find_Max_Process_Completion(Process_Completion, numberofpeers,Count);
@@ -754,13 +755,13 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                 }
                 for(int i=index+2;i<numberofpeers-1;i++)
                 {
-                    if(remaining_seeds/(count_incomplete_peers-1)>max_seeds_per_peer)
+                    if(remaining_seeds/(count_incomplete_peers-2)<max_seeds_per_peer)
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = max_seeds_per_peer;
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(count_incomplete_peers-2);
                     }
                     else
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(count_incomplete_peers-2);
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = max_seeds_per_peer;
                     }
                 }
             }
