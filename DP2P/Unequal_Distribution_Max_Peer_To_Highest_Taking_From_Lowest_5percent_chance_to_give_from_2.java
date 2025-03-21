@@ -476,7 +476,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                         System.err.println("");
 
                         Temp_Process_Completion[i] += Percent_Temp;
-                        if(Temp_Process_Completion[i]>100)
+                        if(Temp_Process_Completion[i]>99.5)
                         {
                             Temp_Process_Completion[i] = 100;
                         }
