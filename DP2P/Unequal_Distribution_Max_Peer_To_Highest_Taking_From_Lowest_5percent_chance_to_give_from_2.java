@@ -229,7 +229,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                 }
             } else {
 
-                int Max_Index = Max_Completion(Process_Completion, numberofpeers);
+                int Max_Index = Max_Completion(Temp_Process_Completion, numberofpeers);
 
                 // Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
                 // int remaining_seeds = numberofseeds-max_seeds_per_peer;
@@ -476,6 +476,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                         System.err.println("");
 
                         Temp_Process_Completion[i] += Percent_Temp;
+                        if(Temp_Process_Completion[i]>100)
+                        {
+                            Temp_Process_Completion[i] = 100;
+                        }
                     }
                     else
                     {

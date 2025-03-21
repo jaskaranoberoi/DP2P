@@ -300,7 +300,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                 }
                 System.out.println();
 
-                int Max_Index = Max_Completion(Process_Completion, numberofpeers);
+                int Max_Index = Max_Completion(Temp_Process_Completion, numberofpeers);
 
                 if(numberofseeds>max_seeds_per_peer)
                 {
@@ -522,6 +522,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                         System.err.println("");
 
                         Temp_Process_Completion[i] += Percent_Temp;
+                        if(Temp_Process_Completion[i]>100)
+                        {
+                            Temp_Process_Completion[i] = 100;
+                        }
                     }
                     else
                     {

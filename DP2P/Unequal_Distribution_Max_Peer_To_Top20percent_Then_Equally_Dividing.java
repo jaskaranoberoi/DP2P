@@ -277,7 +277,7 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                 }
                 System.out.println();
 
-                int Max_Index = Max_Completion(Process_Completion, numberofpeers);
+                int Max_Index = Max_Completion(Temp_Process_Completion, numberofpeers);
 
                 Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
                 int remaining_seeds = numberofseeds-max_seeds_per_peer;
@@ -285,7 +285,7 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                 int findtop20 = (int)(0.2*Count_Number_Of_Ones);
                 if(findtop20<0)
                 {
-                    findtop20 = 0;
+                    findtop20 = 1;
                 }
 
                 for (int i = 1; i < findtop20; i++) 
@@ -317,17 +317,24 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
 
                 if(Count_Number_Of_Ones-findtop20>1)
                 {
-                    if(max_seeds_per_peer>(remaining_seeds/(Count_Number_Of_Ones-1)+remaining_seeds%(Count_Number_Of_Ones-1)))
+                    if(max_seeds_per_peer>(remaining_seeds/(Count_Number_Of_Ones-findtop20)+remaining_seeds%(Count_Number_Of_Ones-findtop20)))
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+1+findtop20] = ((remaining_seeds/(Count_Number_Of_Ones-1))+remaining_seeds%(Count_Number_Of_Ones-1));
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+findtop20] = ((remaining_seeds/(Count_Number_Of_Ones-findtop20))+remaining_seeds%(Count_Number_Of_Ones-findtop20));
                     }
                     else
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+1+findtop20] = max_seeds_per_peer;
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+findtop20] = max_seeds_per_peer;
                     }
-                    for(int i=Max_Index+2+findtop20;i<Count_Number_Of_Ones;i++)
+                    for(int i=Max_Index+1+findtop20;i<Count_Number_Of_Ones;i++)
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(Count_Number_Of_Ones-1);
+                        if(max_seeds_per_peer>(remaining_seeds/(Count_Number_Of_Ones-1)+remaining_seeds%(Count_Number_Of_Ones-1)))
+                        {
+                            Number_Of_Peers_Peer_Seed_at_Each_Step[i] = remaining_seeds/(Count_Number_Of_Ones-findtop20);
+                        }
+                        else
+                        {
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[i] = max_seeds_per_peer;
+                        }
                     }
                 }    
                 System.out.println("Number of seeds for Peer " + " is ");
@@ -682,7 +689,7 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
             int findtop20 = (int)(0.2*count_incomplete_peers)-1;
             if(findtop20<0)
             {
-                findtop20 = 0;
+                findtop20 = 1;
             }
 
             for (int i = 1; i < findtop20; i++) 
