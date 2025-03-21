@@ -493,6 +493,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest
                         System.err.println("");
 
                         Temp_Process_Completion[i] += Percent_Temp;
+                        if(Temp_Process_Completion[i]>100)
+                        {
+                            Temp_Process_Completion[i] = 100;
+                        }
                     }
                     else
                     {
