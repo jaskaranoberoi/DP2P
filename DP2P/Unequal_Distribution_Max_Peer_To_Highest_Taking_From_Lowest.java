@@ -479,7 +479,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest
                         {
                             Extra_temp1 = Percent_Temp + Temp_Process_Completion[i] - 100; 
                             Percent_Temp = Percent_Temp - Extra_temp1;
-                            Extra_Time1 = Extra_temp1*max_size/(max_speed_seeds*temp*100);
+                            Extra_Time1 = Extra_temp1*max_size/(max_speed_seeds*max_seeds_per_peer*100);
                             Total_Time_Taken[i] -= Extra_Time1;
                             temp_count = temp_count + 1;
                             Extra_temp[i] = Extra_temp1;

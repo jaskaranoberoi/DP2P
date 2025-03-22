@@ -88,11 +88,11 @@ public class P2P_Networking {
         // Use a HashSet to track unique normalized combinations.
         HashSet<String> uniqueData = new HashSet<>();
 
-        String fileName = "Test101.csv";
+        String fileName = "Test102.csv";
 
         try (FileWriter writer = new FileWriter(fileName, true)) {
             // Generate combinations with step=5 and maximum value 100.
-            generateCombinations(0, numberOfPeers, 5, 100, processCompletion, uniqueData, writer,
+            generateCombinations(0, numberOfPeers, 10, 100, processCompletion, uniqueData, writer,
                     numberOfSeeds, max_size, max_speed_peers, max_speed_seeds, max_seeds_per_peer, temp_arr);
         } catch (IOException e) {
             e.printStackTrace();

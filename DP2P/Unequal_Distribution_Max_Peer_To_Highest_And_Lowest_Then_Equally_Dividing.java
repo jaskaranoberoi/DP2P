@@ -441,6 +441,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                             Percent_Temp = Time_Taken * max_speed_seeds * temp;
                             Percent_Temp = (Percent_Temp/max_size)*100;
                         }
+                        int y = 0;
                         if(temp_count != 0)
                         {
     
@@ -448,7 +449,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                             int extra_peers_x = Number_Of_Peers_Peer_Seed_at_Each_Step[0];
                             System.out.println("Extra Peers: " + extra_peers_x);
 
-                            int y = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
+                            y = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
                             //int x = Number_Of_Peers_Peer_Seed_at_Each_Step[temp_count];
                             extra_peers_x = extra_peers_x/(Count_Number_Of_Ones-temp_count);
                             System.out.println("Temp Count: " + temp_count);
@@ -509,7 +510,8 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                         {
                             Extra_temp1 = Percent_Temp + Temp_Process_Completion[i] - 100; 
                             Percent_Temp = Percent_Temp - Extra_temp1;
-                            Extra_Time1 = Extra_temp1*max_size/(max_speed_seeds*temp*100);
+                            System.out.println("Temp: " + y);
+                            Extra_Time1 = Extra_temp1*max_size/(max_speed_seeds*max_seeds_per_peer*100);
                             Total_Time_Taken[i] -= Extra_Time1;
                             temp_count = temp_count + 1;
                             Extra_temp[i] = Extra_temp1;
@@ -589,9 +591,9 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                             float extra_percentage_x = extra_time_x*max_speed_seeds*y;
                             extra_percentage_x = (extra_percentage_x/max_size)*100;
 
-                            System.out.println("Extra Percentage(inside if statement): " + extra_percentage_x);
-                            System.out.println("Extra Peers(inside if statement): " + y);
-                            System.out.println("Extra Time(inside if statement): " + extra_time_x);
+                            System.out.println("Extra Percentage(inside else statement): " + extra_percentage_x);
+                            System.out.println("Extra Peers(inside else statement): " + y);
+                            System.out.println("Extra Time(inside else statement): " + extra_time_x);
 
                             Percent_Temp += extra_percentage_x;
 

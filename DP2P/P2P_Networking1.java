@@ -21,13 +21,14 @@ public class P2P_Networking1
             Process_Completion[i] = 0; 
         }
 
-        Process_Completion[0] = 0;
-        Process_Completion[1] = 0;
-        Process_Completion[2] = 0;
-        Process_Completion[3] = 0;
-        Process_Completion[4] = 0;
-        Process_Completion[5] = 0;
-        Process_Completion[6] = 0;
+        Process_Completion[0] = 90;
+        Process_Completion[1] = 90;
+        Process_Completion[2] = 90;
+        Process_Completion[3] = 90;
+        Process_Completion[4] = 90;
+        Process_Completion[5] = 90;
+        Process_Completion[6] = 10;
+        Process_Completion[7] = 0;
 
         for (int i = 0; i<numberofpeers; i++) {
             System.out.println("Process " + i + " is at " + Process_Completion[i] + "%");
