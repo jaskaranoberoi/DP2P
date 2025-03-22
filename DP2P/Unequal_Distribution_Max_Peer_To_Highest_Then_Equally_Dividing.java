@@ -648,6 +648,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Then_Equally_Dividing
 
         while(Number_Of_Incompleted_Peers(Process_Completion, numberofpeers)>0)
         {
+            SortArray(Process_Completion, numberofpeers);
             int count_incomplete_peers = Number_Of_Incompleted_Peers(Process_Completion, numberofpeers);
             int Temp_Number_Of_Seed_Per_Peer = numberofseeds/count_incomplete_peers;
             if(Temp_Number_Of_Seed_Per_Peer>max_seeds_per_peer)

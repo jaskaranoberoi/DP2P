@@ -667,13 +667,20 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest
 
         while(Number_Of_Incompleted_Peers(Process_Completion, numberofpeers)>0)
         {
+            SortArray(Process_Completion, numberofpeers);
             int count_incomplete_peers = Number_Of_Incompleted_Peers(Process_Completion, numberofpeers);
             int Temp_Number_Of_Seed_Per_Peer = numberofseeds/count_incomplete_peers;
             if(Temp_Number_Of_Seed_Per_Peer>max_seeds_per_peer)
             {
                 Temp_Number_Of_Seed_Per_Peer = max_seeds_per_peer;
             }
+
+            for(int i=0;i<numberofpeers;i++)
+            {
+                System.out.println("Process Completion: " + Process_Completion[i]);
+            }
             int index = Find_Max_Process_Completion(Process_Completion, numberofpeers, 0);
+            System.out.println("Index: " + index);
             float Process_Complete_Percentage = Process_Completion[index];
             float Process_Complete_Percentage_Left = 100 - Process_Complete_Percentage;
             // float Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Temp_Number_Of_Seed_Per_Peer, max_size, max_speed_seeds, Process_Complete_Percentage_Left, index);
