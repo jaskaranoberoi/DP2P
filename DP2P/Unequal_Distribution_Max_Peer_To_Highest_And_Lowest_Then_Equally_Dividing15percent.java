@@ -1,5 +1,5 @@
 
-class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing10percent
+class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing15percent
 {
     int SortArray(float[] Process_Completion, int numberofpeers)
     {
