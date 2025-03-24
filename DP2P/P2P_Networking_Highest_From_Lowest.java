@@ -88,7 +88,7 @@ public class P2P_Networking_Highest_From_Lowest {
         // Use a HashSet to track unique normalized combinations.
         HashSet<String> uniqueData = new HashSet<>();
 
-        String fileName = "Test105.csv";
+        String fileName = "Unequal_HighestFromLowest.csv";
 
         try (FileWriter writer = new FileWriter(fileName, true)) {
             // Generate combinations with step=5 and maximum value 100.

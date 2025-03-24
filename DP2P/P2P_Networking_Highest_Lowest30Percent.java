@@ -39,7 +39,7 @@ public class P2P_Networking_Highest_Lowest30Percent {
             }
 
             // Use your external class to calculate average time.
-            Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing obj1 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing();
+            Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing30percent obj1 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing30percent();
             float avgTime = obj1.Avg_Time(sorted, numberOfPeers, numberOfSeeds, max_size,
                     max_speed_peers, max_speed_seeds, max_seeds_per_peer, temp_arr);
             if (avgTime == -1) {
@@ -88,7 +88,7 @@ public class P2P_Networking_Highest_Lowest30Percent {
         // Use a HashSet to track unique normalized combinations.
         HashSet<String> uniqueData = new HashSet<>();
 
-        String fileName = "Test105.csv";
+        String fileName = "Unequal_Highest_Lowest_30Percent.csv";
 
         try (FileWriter writer = new FileWriter(fileName, true)) {
             // Generate combinations with step=5 and maximum value 100.

@@ -39,7 +39,7 @@ public class P2P_Networking_Highest_Lowest10Percent {
             }
 
             // Use your external class to calculate average time.
-            Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing obj1 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing();
+            Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing10percent obj1 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing10percent();
             float avgTime = obj1.Avg_Time(sorted, numberOfPeers, numberOfSeeds, max_size,
                     max_speed_peers, max_speed_seeds, max_seeds_per_peer, temp_arr);
             if (avgTime == -1) {
