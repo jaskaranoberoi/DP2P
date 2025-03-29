@@ -92,6 +92,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
 
     float CalculatingTimeTaken1(float[] Total_Time_Taken,int numberofseeds_per_peer, int max_size, int max_speed_seeds, float Percentage_Completed,int i)
     {
+        if(numberofseeds_per_peer==0)
+        {
+            return 0;
+        }
         //System.out.println("Max Peer Speed " + max_speed_seeds);
         float Time_Taken = 0;
         float done = ((float)Percentage_Completed/100) * max_size;
@@ -125,6 +129,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
     {
         float Undistributed_Percentage = 0;
         int Equal_Distribution = numberofseeds/Count_Number_Of_Ones;
+        if(numberofseeds/Count_Number_Of_Ones<=0)
+        {
+            Equal_Distribution = numberofseeds;
+        }
         float Time_Taken = Percentage_Completed*max_size/(max_speed_seeds*Equal_Distribution*100);
 
         System.out.println();
@@ -244,6 +252,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
             int Count_Number_Of_Ones = Count_Number_Of_Ones(Process_Entered, numberofpeers);
             if(max_seeds_per_peer<=(numberofseeds/Count_Number_Of_Ones))
             {
+                System.out.println("\n\nInside if Loop\n\n");
                 Temp_Process_Completion[Index] += Max_Process_Completion - Max_Process_Completion_2;
                 System.out.println("");
                 for(int i=0;i<numberofpeers;i++)
@@ -258,8 +267,6 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                 {
                     Temp_Number_Of_Seed_Per_Peer = max_seeds_per_peer;
                 }
-
-
                 float Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Temp_Number_Of_Seed_Per_Peer, max_size, max_speed_seeds, Temp_Process_Completed_1, Index);
                 //Total_Time_Taken[Index] += Time_Taken;
                 System.out.println("Count"+Count);
@@ -294,7 +301,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
             }
             else
             {
-                System.out.println();
+                System.out.println("\n\nInside Else statement\n\n");
                 for(int i=0;i<numberofpeers;i++)
                 {
                     System.out.print(Temp_Process_Completion[i] + " ");
