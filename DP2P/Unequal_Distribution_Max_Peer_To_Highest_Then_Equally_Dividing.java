@@ -279,8 +279,17 @@ class Unequal_Distribution_Max_Peer_To_Highest_Then_Equally_Dividing
 
                 int Max_Index = Max_Completion(Temp_Process_Completion, numberofpeers);
                 System.out.println("Max Index: " + Max_Index);
-                Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
-                int remaining_seeds = numberofseeds-max_seeds_per_peer;
+                int remaining_seeds = 0;
+                if(max_seeds_per_peer<numberofseeds)
+                {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
+                    remaining_seeds = numberofseeds-max_seeds_per_peer;
+                }
+                else
+                {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = numberofseeds;
+                    remaining_seeds = 0;
+                }
                 // System.out.println("");
                 // System.out.println("Number of Ones= " + Count_Number_Of_Ones);
 
