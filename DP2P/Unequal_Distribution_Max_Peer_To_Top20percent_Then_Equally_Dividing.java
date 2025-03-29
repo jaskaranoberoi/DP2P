@@ -123,6 +123,11 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
     {
         float Undistributed_Percentage = 0;
         int Equal_Distribution = numberofseeds/Count_Number_Of_Ones;
+
+        if(numberofseeds/Count_Number_Of_Ones<=0)
+        {
+            Equal_Distribution = numberofseeds;
+        }
         float Time_Taken = Percentage_Completed*max_size/(max_speed_seeds*Equal_Distribution*100);
 
         System.out.println();
@@ -278,9 +283,17 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                 System.out.println();
 
                 int Max_Index = Max_Completion(Temp_Process_Completion, numberofpeers);
-
-                Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
-                int remaining_seeds = numberofseeds-max_seeds_per_peer;
+                int remaining_seeds = 0;
+                if(max_seeds_per_peer<numberofseeds)
+                {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
+                    remaining_seeds = numberofseeds-max_seeds_per_peer;
+                }
+                else
+                {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = numberofseeds;
+                    remaining_seeds = 0;
+                }
                 
                 int findtop20 = (int)(0.2*Count_Number_Of_Ones);
                 if(findtop20<=0)
@@ -404,7 +417,7 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                     if(Check_Percent + Temp_Process_Completion[i] > 100)
                     {
                         int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
                         float Percent_Temp;
                         if(temp_count == 0)
                         {
@@ -506,7 +519,7 @@ class Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing
                     else
                     {
                         int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
                         float max_extratime = 0;
                         for(int o=0;o<numberofpeers;o++)
                         {

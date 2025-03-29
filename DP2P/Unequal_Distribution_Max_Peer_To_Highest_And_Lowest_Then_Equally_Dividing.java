@@ -436,7 +436,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                     if(Check_Percent + Temp_Process_Completion[i] > 100)
                     {
                         int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
                         float Percent_Temp;
                         if(temp_count == 0)
                         {
@@ -540,7 +540,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing
                     else
                     {
                         int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
                         float max_extratime = 0;
                         for(int o=0;o<numberofpeers;o++)
                         {

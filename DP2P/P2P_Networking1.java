@@ -22,13 +22,13 @@ public class P2P_Networking1
         }
 
         Process_Completion[0] = 0;
-        Process_Completion[1] = 0;
-        Process_Completion[2] = 0;
-        Process_Completion[3] = 0;
-        Process_Completion[4] = 0;
-        Process_Completion[5] = 0;
-        Process_Completion[6] = 0;
-        Process_Completion[7] = 0;
+        Process_Completion[1] = 5;
+        Process_Completion[2] = 10;
+        Process_Completion[3] = 15;
+        Process_Completion[4] = 20;
+        Process_Completion[5] = 25;
+        Process_Completion[6] = 30;
+        Process_Completion[7] = 35;
 
         for (int i = 0; i<numberofpeers; i++) {
             System.out.println("Process " + i + " is at " + Process_Completion[i] + "%");
@@ -64,19 +64,19 @@ public class P2P_Networking1
         // float Avg_Time3 = obj3.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
         // System.out.println("Average time taken by all peers to download the file: " + Avg_Time3 + " seconds");
 
-        // Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing obj4 = new Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing();
-        // float Avg_Time4 = obj4.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
-        // System.out.println("Average time taken by all peers to download the file: " + Avg_Time4 + " seconds");
+        Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing obj4 = new Unequal_Distribution_Max_Peer_To_Top20percent_Then_Equally_Dividing();
+        float Avg_Time4 = obj4.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
+        System.out.println("Average time taken by all peers to download the file: " + Avg_Time4 + " seconds");
 
-        Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing obj5 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing();
-        float Avg_Time5 = obj5.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
-        System.out.println("Average time taken by all peers to download the file: " + Avg_Time5 + " seconds");
+        // Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing obj5 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing();
+        // float Avg_Time5 = obj5.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
+        // System.out.println("Average time taken by all peers to download the file: " + Avg_Time5 + " seconds");
 
         // Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing10percent Obj6 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing10percent();
         // float Avg_Time6 = Obj6.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
         // System.out.println("Average time taken by all peers to download the file: " + Avg_Time6 + " seconds");
 
-        // Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing15percent Obj7 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing15percent();
+        // Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing20percent Obj7 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing20percent();
         // float Avg_Time = Obj7.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
         // System.out.println("Average time: " + Avg_Time);
 

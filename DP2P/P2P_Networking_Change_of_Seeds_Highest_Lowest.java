@@ -24,13 +24,13 @@ public class P2P_Networking_Change_of_Seeds_Highest_Lowest
         }
 
         Process_Completion[0] = 0;
-        Process_Completion[1] = 5;
-        Process_Completion[2] = 10;
-        Process_Completion[3] = 15;
-        Process_Completion[4] = 20;
-        Process_Completion[5] = 25;
-        Process_Completion[6] = 30;
-        Process_Completion[7] = 35;
+        Process_Completion[1] = 0;
+        Process_Completion[2] = 0;
+        Process_Completion[3] = 0;
+        Process_Completion[4] = 0;
+        Process_Completion[5] = 0;
+        Process_Completion[6] = 0;
+        Process_Completion[7] = 0;
 
         for (int i = 1; i<numberofpeers; i++) {
             System.out.println("Process " + i + " is at " + Process_Completion[i] + "%");
