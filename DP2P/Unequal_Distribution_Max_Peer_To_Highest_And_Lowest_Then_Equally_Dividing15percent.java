@@ -322,13 +322,13 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing1
                 {
                     if(numberofseeds>max_seeds_per_peer && remaining_seeds>max_seeds_per_peer)
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+i] = max_seeds_per_peer;
                         remaining_seeds = remaining_seeds - max_seeds_per_peer;
                     }
                     //else if(remaining_seeds > num)
                     else
                     {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = remaining_seeds;
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+i] = remaining_seeds;
                         remaining_seeds = 0;
                     }
                 }
@@ -762,13 +762,13 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing1
             {
                 if(numberofseeds>max_seeds_per_peer && remaining_seeds>max_seeds_per_peer)
                 {
-                    Number_Of_Peers_Peer_Seed_at_Each_Step[index] = max_seeds_per_peer;
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[index+i] = max_seeds_per_peer;
                     remaining_seeds = remaining_seeds - max_seeds_per_peer;
                 }
                 //else if(remaining_seeds > num)
                 else
                 {
-                    Number_Of_Peers_Peer_Seed_at_Each_Step[index] = remaining_seeds;
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[index+i] = remaining_seeds;
                     remaining_seeds = 0;
                 }
             }

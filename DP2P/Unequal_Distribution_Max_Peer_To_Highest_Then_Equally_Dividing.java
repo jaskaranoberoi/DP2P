@@ -288,6 +288,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Then_Equally_Dividing
                 else
                 {
                     Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = numberofseeds;
+                    System.out.println("Inside thissssss loop");
                     remaining_seeds = 0;
                 }
                 // System.out.println("");
@@ -668,8 +669,17 @@ class Unequal_Distribution_Max_Peer_To_Highest_Then_Equally_Dividing
             float Process_Complete_Percentage = Process_Completion[index];
             float Process_Complete_Percentage_Left = 100 - Process_Complete_Percentage;
             // float Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Temp_Number_Of_Seed_Per_Peer, max_size, max_speed_seeds, Process_Complete_Percentage_Left, index);
-            Number_Of_Peers_Peer_Seed_at_Each_Step[index] = max_seeds_per_peer;
-            int remaining_seeds = numberofseeds-max_seeds_per_peer;
+            int remaining_seeds = 0;
+            if(max_seeds_per_peer<numberofseeds)
+            {
+                Number_Of_Peers_Peer_Seed_at_Each_Step[index] = max_seeds_per_peer;
+                remaining_seeds = numberofseeds-max_seeds_per_peer;
+            }
+            else
+            {
+                Number_Of_Peers_Peer_Seed_at_Each_Step[index] = numberofseeds;
+                remaining_seeds = 0;
+            }
             if(count_incomplete_peers>1)
             {
                 if(max_seeds_per_peer>(remaining_seeds/(count_incomplete_peers-1)+remaining_seeds%(count_incomplete_peers-1)))

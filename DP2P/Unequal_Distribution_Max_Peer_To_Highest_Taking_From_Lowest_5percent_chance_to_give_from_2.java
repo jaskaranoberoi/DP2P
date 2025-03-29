@@ -245,27 +245,19 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
                 Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = max_seeds_per_peer;
 
                 System.out.println();
-                System.out.println("Checking here::: " + (Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1]
-                        + Temp_Number_Of_Seed_Per_Peer % numberofpeers));
+                System.out.println("Checking here::: " + (Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1]+ Temp_Number_Of_Seed_Per_Peer % numberofpeers));
                 System.out.println();
                 if (Max_Index + 1 < numberofpeers) {
-                    if (Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1]
-                            + Temp_Number_Of_Seed_Per_Peer % numberofpeers > max_seeds_per_peer) {
+                    if (Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1]+ Temp_Number_Of_Seed_Per_Peer % numberofpeers > max_seeds_per_peer) {
                         Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1] = max_seeds_per_peer;
                     } else {
-                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index
-                                + 1] = Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1]
-                                        + Temp_Number_Of_Seed_Per_Peer % numberofpeers;
+                        Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index+ 1] = Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index + 1]+ Temp_Number_Of_Seed_Per_Peer % numberofpeers;
                     }
                 }
-                if (Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1]
-                        - (max_seeds_per_peer - Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index]) > 0) {
-                    Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones
-                            - 1] = Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1]
-                                    - (max_seeds_per_peer - temp_1);
+                if (Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1]- (max_seeds_per_peer - temp_1) > 0) {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones- 1] = Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1]- (max_seeds_per_peer - temp_1);
                 } else {
-                    Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index]
-                            + Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1];
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] = Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index] + Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1];
                     Number_Of_Peers_Peer_Seed_at_Each_Step[Count_Number_Of_Ones - 1] = 0;
                 }
                 if (Math.random() < 0.05) { // 5% probability
@@ -681,8 +673,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
             int temp_1 = Number_Of_Peers_Peer_Seed_at_Each_Step[index];
             Number_Of_Peers_Peer_Seed_at_Each_Step[index] = max_seeds_per_peer;
             if (index + 1 < numberofpeers) {
-                if (Number_Of_Peers_Peer_Seed_at_Each_Step[index + 1]
-                        + Temp_Number_Of_Seed_Per_Peer % numberofpeers > max_seeds_per_peer) {
+                if (Number_Of_Peers_Peer_Seed_at_Each_Step[index + 1]+ Temp_Number_Of_Seed_Per_Peer % numberofpeers > max_seeds_per_peer) {
                     Number_Of_Peers_Peer_Seed_at_Each_Step[index + 1] = max_seeds_per_peer;
                 } else {
                     Number_Of_Peers_Peer_Seed_at_Each_Step[index
@@ -695,11 +686,8 @@ class Unequal_Distribution_Max_Peer_To_Highest_Taking_From_Lowest_5percent_chanc
             // Temp_Number_Of_Seed_Per_Peer%numberofpeers;
 
             if (temp_1 != max_seeds_per_peer) {
-                if (Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers - 1]
-                        - (max_seeds_per_peer - Number_Of_Peers_Peer_Seed_at_Each_Step[index]) > 0) {
-                    Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers
-                            - 1] = Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers - 1]
-                                    - (max_seeds_per_peer - temp_1);
+                if (Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers - 1]- (max_seeds_per_peer - temp_1) > 0) {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers- 1] = Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers - 1] - (max_seeds_per_peer - temp_1);
                 } else {
                     Number_Of_Peers_Peer_Seed_at_Each_Step[index] = Number_Of_Peers_Peer_Seed_at_Each_Step[index]
                             + Number_Of_Peers_Peer_Seed_at_Each_Step[numberofpeers - 1];
