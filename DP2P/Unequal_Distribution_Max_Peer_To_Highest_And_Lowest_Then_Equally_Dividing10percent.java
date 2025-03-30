@@ -265,6 +265,10 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing1
                     Temp_Number_Of_Seed_Per_Peer = max_seeds_per_peer;
                 }
 
+                for(int i=0;i<Count_Number_Of_Ones;i++)
+                {
+                    Number_Of_Peers_Peer_Seed_at_Each_Step[i] = Temp_Number_Of_Seed_Per_Peer;
+                }
 
                 float Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Temp_Number_Of_Seed_Per_Peer, max_size, max_speed_seeds, Temp_Process_Completed_1, Index);
                 //Total_Time_Taken[Index] += Time_Taken;
@@ -464,7 +468,7 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing1
                     if(Check_Percent + Temp_Process_Completion[i] > 100)
                     {
                         int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
                         float Percent_Temp;
                         if(temp_count == 0)
                         {
@@ -568,7 +572,12 @@ class Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing1
                     else
                     {
                         int temp = Number_Of_Peers_Peer_Seed_at_Each_Step[i];
-                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        Time_Taken = CalculatingTimeTaken(Total_Time_Taken, Eq_Peers_For_Time_Taken, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        if(Time_Taken==0 && Process_Entered[i]==1)
+                        {
+                            int y_temp= Number_Of_Peers_Peer_Seed_at_Each_Step[Max_Index];
+                            float Time_Taken_temp = CalculatingTimeTaken(Total_Time_Taken, y_temp, max_size, max_speed_seeds, Temp_Process_Completed_1, i);
+                        }
                         float max_extratime = 0;
                         for(int o=0;o<numberofpeers;o++)
                         {

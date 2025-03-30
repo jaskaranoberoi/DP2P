@@ -1,0 +1,68 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class P2P_Networking_Speed_of_Seeds_Highest_Lowest20Percent
+{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number of peers: ");
+        int numberofpeers = sc.nextInt();                        // Number of peers=5
+        System.out.println("Enter the number of seeds: ");
+        int numberofseeds = sc.nextInt();                        // Number of seeds=50
+        int max_size = 2097152;                                  //2GB
+        int max_speed_peers = 2048;                              //2048KBps
+        int max_speed_seeds = 128;                               //128KBps
+
+        int max_seeds_per_peer = max_speed_peers / max_speed_seeds;
+        //System.out.println(max_seeds_per_peer);
+
+        float[] Process_Completion = new float[numberofpeers];
+
+        for (int i = 0; i < numberofpeers; i++)
+        {
+            Process_Completion[i] = 0; 
+        }
+
+        Process_Completion[0] = 0;
+        Process_Completion[1] = 0;
+        Process_Completion[2] = 0;
+        Process_Completion[3] = 0;
+        Process_Completion[4] = 0;
+        Process_Completion[5] = 0;
+        Process_Completion[6] = 0;
+        Process_Completion[7] = 0;
+
+        for (int i = 1; i<numberofpeers; i++) {
+            System.out.println("Process " + i + " is at " + Process_Completion[i] + "%");
+        }
+
+        float[] temp_arr = new float[numberofpeers];
+
+        try (FileWriter file = new FileWriter("output_speed_seeds.csv")) {
+            file.write("Speed_of_Peers,Value\n"); // CSV Header
+
+            for (int i = 16; i < max_speed_peers * 4; i=i*2) {
+                max_speed_seeds = i;
+                max_seeds_per_peer = max_speed_peers/max_speed_seeds;
+                Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing20percent obj5 = new Unequal_Distribution_Max_Peer_To_Highest_And_Lowest_Then_Equally_Dividing20percent();
+                float Avg_Time5 = obj5.Avg_Time(Process_Completion,numberofpeers, numberofseeds, max_size, max_speed_peers, max_speed_seeds,max_seeds_per_peer,temp_arr);
+                System.out.println("Average time taken by all peers to download the file: " + Avg_Time5 + " seconds");
+                file.write(i + "," + Avg_Time5 + "\n");
+
+                Process_Completion[0] = 0;
+                Process_Completion[1] = 5;
+                Process_Completion[2] = 10;
+                Process_Completion[3] = 15;
+                Process_Completion[4] = 20;
+                Process_Completion[5] = 25;
+                Process_Completion[6] = 30;
+                Process_Completion[7] = 35;
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+}
