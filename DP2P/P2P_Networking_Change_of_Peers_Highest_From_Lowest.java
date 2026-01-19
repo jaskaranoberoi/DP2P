@@ -19,7 +19,7 @@ public class P2P_Networking_Change_of_Peers_Highest_From_Lowest {
         int max_speed_peers = 2048;  // 2048KBps
         int max_speed_seeds = 128;  // 128KBps
 
-        try (FileWriter file = new FileWriter("output_peers_speed.csv")) {
+        try (FileWriter file = new FileWriter("output_peers_number_Highest_From_Lowest.csv")) {
             file.write("Peers,Avg_Time\n");
 
             for (int peers = initialPeers; peers <= maxPeers; peers++) {

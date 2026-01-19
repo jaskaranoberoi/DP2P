@@ -4,8 +4,7 @@ import os
 import matplotlib.pyplot as plt
 
 
-csv_files = ["uneuqual5%.csv", "unequaltop20%.csv", "Unequal-Highest-Lowest-Equallydividing.csv", 
-             "Unequal-Equal.csv", "FixedPeers.csv", "EqualPeers.csv", "Unequal-HighestfromLowest-Equallydividing.csv"]
+csv_files = ["Unequal_HighestFromLowest_5peers50seeds.csv", "Unequal_Equal20Percent_5peers50seeds.csv", "Unequal-Equal_5peers50seeds.csv", "Unequal_Equal20Percent_5peers50seeds.csv", "Fixed_Distribution_5peers50seeds.csv", "Unequal_Highest_Lowest_10Percent_5peers50seeds.csv", "Unequal_Highest_Lowest_20Percent_5peers50seeds.csv","Equal_Distribution_5peers50seeds.CSV", "Unequal_Highest_Lowest_5peers50seeds.csv", ]
 
 total_sums = {}  
 total_averages = {}
@@ -113,7 +112,7 @@ plt.savefig("G3.png", dpi=300, bbox_inches='tight')
 
 plt.show()
 
-selected_models = ["Unequal-Equal", "FixedPeers", "EqualPeers", "Unequal-HighestfromLowest-Equallydividing"]
+selected_models = ["Unequal-Equal_5peers50seeds", "Fixed_Distribution_5peers50seeds", "Equal_Distribution_5peers50seeds", "Unequal_Highest_Lowest_5peers50seeds"]
 
 plt.figure(figsize=(15, 6))
 skip = 200
@@ -156,7 +155,7 @@ plt.savefig("G5.png", dpi=300, bbox_inches='tight')
 plt.show()
 
 
-selected_models_6 = ["EqualPeers", "Unequal-Equal"]
+selected_models_6 = ["Equal_Distribution_5peers50seeds", "Unequal_Highest_Lowest_5peers50seeds"]
 
 plt.figure(figsize=(15, 6))
 skip = 200
@@ -171,7 +170,7 @@ for model in selected_models_6:
 
 plt.xlabel("Percentage Completed")
 plt.ylabel("Total Average Time")
-plt.title("Total Average Time Comparison: EqualPeers vs. Unequal-Equal")
+plt.title("Total Average Time Comparison: EqualPeers vs. Unequal_Highest_Lowest")
 plt.legend()
 plt.grid(True)
 
@@ -225,7 +224,7 @@ plt.grid(True)
 plt.savefig("G8.png", dpi=300, bbox_inches='tight')
 plt.show()
 
-selected_models_9 = ["FixedPeers", "EqualPeers"]
+selected_models_9 = ["Unequal-Equal_5peers50seeds", "Unequal_Highest_Lowest_5peers50seeds"]
 
 plt.figure(figsize=(15, 6))
 skip = 200
@@ -240,14 +239,14 @@ for model in selected_models_9:
 
 plt.xlabel("Percentage Completed")
 plt.ylabel("Total Average Time")
-plt.title("Total Average Time Comparison: FixedPeers vs. EqualPeers")
+plt.title("Total Average Time Comparison: Unequal_Highest_Lowest vs. Unequal_Equal")
 plt.legend()
 plt.grid(True)
 
 plt.savefig("G9.png", dpi=300, bbox_inches='tight')
 plt.show()
 
-selected_models_9 = ["FixedPeers", "Unequal-HighestfromLowest-Equallydividing"]
+selected_models_9 = ["Unequal_HighestFromLowest_5peers50seeds", "Unequal_Highest_Lowest_5peers50seeds"]
 
 plt.figure(figsize=(15, 6))
 skip = 200
@@ -262,7 +261,7 @@ for model in selected_models_9:
 
 plt.xlabel("Percentage Completed")
 plt.ylabel("Total Average Time")
-plt.title("Total Average Time Comparison: FixedPeers vs. Unequal-HighestfromLowest-Equallydividing")
+plt.title("Total Average Time Comparison: Unequal_HighestFromLowest vs. Unequal_HighestFromLowest")
 plt.legend()
 plt.grid(True)
 
@@ -270,7 +269,7 @@ plt.savefig("G10.png", dpi=300, bbox_inches='tight')
 
 plt.show()
 
-selected_models_9 = ["FixedPeers", "Unequal-Equal"]
+selected_models_9 = ["Fixed_Distribution_5peers50seeds", "Unequal-Equal_5peers50seeds"]
 
 plt.figure(figsize=(15, 6))
 skip = 200

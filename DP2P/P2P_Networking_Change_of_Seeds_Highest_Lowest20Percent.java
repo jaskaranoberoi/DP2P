@@ -38,7 +38,7 @@ public class P2P_Networking_Change_of_Seeds_Highest_Lowest20Percent
 
         float[] temp_arr = new float[numberofpeers];
 
-        try (FileWriter file = new FileWriter("output.csv")) {
+        try (FileWriter file = new FileWriter("output_seeds_number_Highest_Lowest20Percent.csv")) {
             file.write("No_of_Seeds,Value\n"); // CSV Header
 
             for (int i = 1; i < max_seeds_per_peer * numberofpeers * 2; i++) {

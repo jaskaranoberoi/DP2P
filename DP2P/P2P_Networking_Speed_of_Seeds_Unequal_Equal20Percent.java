@@ -2,7 +2,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
-public class P2P_Networking_Speed_of_Seeds_Unequal_Equal5Percent
+public class P2P_Networking_Speed_of_Seeds_Unequal_Equal20Percent
 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -39,7 +39,7 @@ public class P2P_Networking_Speed_of_Seeds_Unequal_Equal5Percent
 
         float[] temp_arr = new float[numberofpeers];
 
-        try (FileWriter file = new FileWriter("output_speed_seeds.csv")) {
+        try (FileWriter file = new FileWriter("output_speed_seeds_Unequal_Equal20Percent.csv")) {
             file.write("Speed_of_Peers,Value\n"); // CSV Header
 
             for (int i = 16; i < max_speed_peers * 4; i=i*2) {

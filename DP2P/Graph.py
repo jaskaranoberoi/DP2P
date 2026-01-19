@@ -6,14 +6,15 @@ def plot_from_csv(file_path):
     
     x_values = df.iloc[:, 0]
     y_values = df.iloc[:, 1]
-    
+
+    plt.figure(figsize=(10, 8))
     plt.plot(x_values, y_values, linestyle='-', color='b', label='Line Plot')
-    plt.xlabel('X Values')
-    plt.ylabel('Y Values')
-    plt.title('Line Plot from CSV Data')
+    plt.xlabel('Number of Seeds')
+    plt.ylabel('Avg Time (s)')
+    plt.title('Average Time vs Number of Seeds (For Unequal_Distribution_Highest_Lowest20Percent)')
     plt.legend()
     plt.grid()
+    plt.savefig('average_time_vs_Seeds_numbers_Highest_Lowest20Percent.png', dpi=300, bbox_inches='tight')
     plt.show()
 
-file_path = 'data.csv'
-plot_from_csv('output_max_size.csv')
+plot_from_csv('output_seeds_number_Highest_Lowest20Percent.csv')

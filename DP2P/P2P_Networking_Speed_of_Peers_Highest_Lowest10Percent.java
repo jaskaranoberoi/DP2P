@@ -38,7 +38,7 @@ public class P2P_Networking_Speed_of_Peers_Highest_Lowest10Percent
 
         float[] temp_arr = new float[numberofpeers];
 
-        try (FileWriter file = new FileWriter("output_speed_peers.csv")) {
+        try (FileWriter file = new FileWriter("output_speed_peers_Highest_Lowest10Percent.csv")) {
             file.write("Speed_of_Peers,Value\n"); // CSV Header
 
             for (int i = 128; i < max_speed_seeds * numberofseeds * 2; i=i+128) {

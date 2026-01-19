@@ -39,8 +39,8 @@ public class P2P_Networking_Change_of_MaxSize_Highest_From_Lowest5Percent
 
         float[] temp_arr = new float[numberofpeers];
 
-        try (FileWriter file = new FileWriter("output_max_size.csv")) {
-            file.write("Speed_of_Peers,Value\n"); // CSV Header
+        try (FileWriter file = new FileWriter("output_max_size_Highest_From_Lowest_5Percent.csv")) {
+            file.write("Size_of_File,Value\n"); // CSV Header
 
             for (int i = 1024; i < 1024 * 1024 * 512; i=i*2) {
                 max_size = i;
